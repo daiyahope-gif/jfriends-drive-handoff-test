@@ -1,0 +1,6 @@
+const base=(planId,serviceDate,title)=>({format:'jfriends-week-input',formatVersion:1,planId,serviceDate,title});
+export const ordinaryMinimal=()=>({...base('DEMO-20300106','2030-01-06','通常週（架空）'),attendance:{default:'参加'}});
+export const kiteWeek=()=>{
+ const group=(id,classIds)=>({id,classIds,locationId:'LOC-HALL-'+id,mode:'teacher-guides',minimumSupport:1,activityLeadAction:'紙工作を一緒に楽しむ',activitySupportAction:'材料を配る'});
+ return {...base('DEMO-20300113','2030-01-13','紙工作（架空）'),attendance:{default:'参加',people:{'demo-06':'欠席'}},activity:{title:'紙工作（架空）',start:'09:30',end:'09:55',transition:{start:'09:30'},coordinatorId:'demo-01',coordinatorPlaceId:'LOC-HALL',groups:[{id:'NURSERY',classIds:['CL01'],locationId:'LOC-NURSERY-CENTER',mode:'paired-teachers',setupTeacherId:'demo-03',activityLeadAction:'工作を楽しむ',activityWatchAction:'見守り'},group('LU',['CL02','CL04']),group('RU',['CL03','CL05'])],extraSupport:[{personId:'demo-12',groupId:'LU'}],safety:{confirmed:false,about:'工作用具の確認'}},items:[{itemId:'IT-TABLE',count:2,placeId:'LOC-HALL-RU'},{name:'架空の工作材料',count:1,placeId:'LOC-HALL',returnPlaceId:'LOC-KITCHEN-RACK3'}],available:{'IT-TABLE':4},itemsComplete:true,preparations:[{title:'架空の工作材料を準備する',personIds:['demo-12']}],nurseryGreeter:'demo-02'};
+};
